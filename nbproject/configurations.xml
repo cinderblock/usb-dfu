@@ -50,9 +50,9 @@
             <pElem>../lufa</pElem>
           </incDir>
           <preprocessorList>
-            <Elem>F_CPU=8000000UL</Elem>
+            <Elem>F_CPU=16000000UL</Elem>
             <Elem>USB_CAN_BE_DEVICE</Elem>
-            <Elem>__AVR_ATmega32U4__</Elem>
+            <Elem>__AVR_ATmega32U2__</Elem>
           </preprocessorList>
         </cTool>
         <ccTool>
@@ -60,9 +60,9 @@
             <pElem>../lufa</pElem>
           </incDir>
           <preprocessorList>
-            <Elem>F_CPU=8000000UL</Elem>
+            <Elem>F_CPU=16000000UL</Elem>
             <Elem>USB_CAN_BE_DEVICE</Elem>
-            <Elem>__AVR_ATmega32U4__</Elem>
+            <Elem>__AVR_ATmega32U2__</Elem>
           </preprocessorList>
         </ccTool>
       </compileType>
