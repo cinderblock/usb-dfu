@@ -41,6 +41,8 @@
  *  for the LEDs (up to four) mounted on most development boards.
 */
 
+#include <avr/io.h>
+
 #ifndef __LEDS_USER_H__
 #define __LEDS_USER_H__
 
@@ -60,13 +62,13 @@
 	/* Public Interface - May be used in end-application: */
 		/* Macros: */
 			/** LED mask for the first LED on the board. */
-			#define LEDS_LED1        0b00000001
+			#define LEDS_LED1        (1 << 4)
 
 			/** LED mask for the second LED on the board. */
-			#define LEDS_LED2        0b00100000
+			#define LEDS_LED2        (1 << 5)
 
 			/** LED mask for the third LED on the board. */
-			#define LEDS_LED3        0
+			#define LEDS_LED3        (1 << 6)
 
 			/** LED mask for the fourth LED on the board. */
 			#define LEDS_LED4        0
@@ -81,32 +83,32 @@
 		#if !defined(__DOXYGEN__)
 			static inline void LEDs_Init(void)
 			{
-						DDRB  |=  LEDS_LED1;
-            DDRD  |=  LEDS_LED2;
-            PORTD &= ~LEDS_LED2;
+            DDRC  |=  LEDS_ALL_LEDS;
 			}
 
 			static inline void LEDs_TurnOnLEDs(const uint8_t LEDMask)
 			{
 				if (LEDMask & LEDS_LED1)
-						PORTB |=  LEDS_LED1;
+						PORTC |=  LEDS_LED1;
 				if (LEDMask & LEDS_LED2)
-						PORTD |=  LEDS_LED2;
+						PORTC |=  LEDS_LED2;
+				if (LEDMask & LEDS_LED3)
+						PORTC |=  LEDS_LED3;
 			}
 
 			static inline void LEDs_TurnOffLEDs(const uint8_t LEDMask)
 			{
 				if (LEDMask & LEDS_LED1)
-						PORTB &= ~LEDS_LED1;
+						PORTC &= ~LEDS_LED1;
 				if (LEDMask & LEDS_LED2)
-						PORTD &= ~LEDS_LED2;
+						PORTC &= ~LEDS_LED2;
+				if (LEDMask & LEDS_LED3)
+						PORTC &= ~LEDS_LED3;
 			}
 
 			static inline void LEDs_Disable(void)
 			{
 						LEDs_TurnOffLEDs(LEDS_ALL_LEDS);
-						DDRB  &= ~LEDS_LED1;
-            DDRD  &= ~LEDS_LED2;
 			}
 
 //			static inline void LEDs_ChangeLEDs(const uint8_t LEDMask, const uint8_t ActiveMask)
@@ -123,10 +125,7 @@
 
 			static inline void LEDs_ToggleLEDs(const uint8_t LEDMask)
 			{
-				if (LEDMask & LEDS_LED1)
-            PINB  =  LEDS_LED1;
-				if (LEDMask & LEDS_LED2)
-						PIND  =  LEDS_LED2;
+             PINC = LEDMask & LEDS_ALL_LEDS;
 			}
 
 // 			static inline uint8_t LEDs_GetLEDs(void) ATTR_WARN_UNUSED_RESULT;
