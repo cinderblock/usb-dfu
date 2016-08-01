@@ -26,7 +26,9 @@ AVRDUDE_PROGRAMMER = usbtiny
 
 AVRDUDE_FLAGS = -B.1
 
-include local.mk
+LUFA_PATH    = LUFA/LUFA
+
+-include local.$(shell hostname).mk
 
 # Flash size and bootloader section sizes of the target, in KB. These must
 # match the target's total FLASH size and the bootloader size set in the
@@ -48,7 +50,12 @@ BOOT_API_LD_FLAGS    += $(call BOOT_SECTION_LD_FLAG, .apitable_jumptable,   Boot
 BOOT_API_LD_FLAGS    += $(call BOOT_SECTION_LD_FLAG, .apitable_signatures,  BootloaderAPI_Signatures,  8)
 
 # Default target
-all: avrdude
+default: avrdude
+	
+avrdude: chip-reset
+chip-reset:
+	avrdude -c usbtiny -p m32u4 -B100 -e
+	avrdude -c usbtiny -p m32u4 -B.1 -U lfuse:w:0xDE:m -U hfuse:w:0xD8:m -U efuse:w:0xC8:m
 
 # Include LUFA build script makefiles
 include $(LUFA_PATH)/Build/lufa_core.mk
