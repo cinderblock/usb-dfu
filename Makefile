@@ -23,6 +23,8 @@ LUFA_PATH    = ../LUFA/LUFA
 CC_FLAGS     = -DUSE_LUFA_CONFIG_HEADER -IConfig/ -DBOOT_START_ADDR=$(BOOT_START_OFFSET)
 LD_FLAGS     = -Wl,--section-start=.text=$(BOOT_START_OFFSET) $(BOOT_API_LD_FLAGS)
 
+COMPILER_PATH = "C:/Program Files (x86)/avr8-gnu-toolchain/bin/"
+
 AVRDUDE_PROGRAMMER = usbtiny
 
 # Flash size and bootloader section sizes of the target, in KB. These must
